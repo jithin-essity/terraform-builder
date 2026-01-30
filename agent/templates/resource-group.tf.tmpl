@@ -1,0 +1,5 @@
+resource "azurerm_resource_group" "data" {
+  name     = "rg-data-{{environment}}-{{location_abbreviation}}"
+  location = "{{location}}"
+  tags     = local.tags
+}

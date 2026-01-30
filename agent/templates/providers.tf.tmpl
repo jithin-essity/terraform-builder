@@ -1,0 +1,26 @@
+terraform {
+
+   cloud {
+    organization = "{{organization}}" ## Project: {{project}} ##
+    hostname     = "{{hostname}}"
+
+
+    workspaces {
+      tags = ["{{project}}", "infra"] ## Project: {{project}} ##
+    }
+  }
+
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "{{azurerm_version}}" ## This will change when a new version is released ##
+    }
+  }
+}
+
+provider "azurerm" {
+  storage_use_azuread = true
+  # Configuration options
+  use_cli = true
+  features {}
+}

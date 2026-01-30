@@ -1,0 +1,43 @@
+locals {
+  location = "{{location}}"
+  owner    = ["{{owner_email}}"]
+  location_abbreviation = "{{location_abbreviation}}"
+  tags    = {
+    project     = "{{project}}"
+    environment = terraform.workspace
+    owner       = join(",", local.owner)
+  }
+
+  workspace = {
+    default = {
+      subId    = "{{subscription_default}}"
+      env      = "default"
+      location = "{{location}}"
+    },
+    {{project}}-infra-dev = {
+      subId             = "{{subscription_dev}}"
+      env               = "dev"
+      vnet_subscription = "{{subscription_dev}}"
+    },
+    {{project}}-infra-test = {
+      subId             = "{{subscription_test}}"
+      env               = "test"
+      vnet_subscription = "{{subscription_test}}"
+    },
+    {{project}}-infra-uat = {
+      subId             = "{{subscription_uat}}"
+      env               = "uat"
+      vnet_subscription = "{{subscription_uat}}"
+    },
+    {{project}}-infra-prod = {
+      subId             = "{{subscription_prod}}"
+      env               = "prod"
+      vnet_subscription = "{{subscription_prod}}"
+    }
+  }
+
+  environment     = lookup(local.workspace, terraform.workspace, "false").env
+  environmentvars = contains(keys(local.workspace), terraform.workspace) ? terraform.workspace : "default"
+  workspace_spec  = merge(local.workspace["default"], local.workspace[local.environmentvars])
+
+  }
